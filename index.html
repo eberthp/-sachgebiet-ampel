@@ -6,165 +6,140 @@
   <title>Sachgebiets-Ampel</title>
   <style>
     :root {
-      --bg: #f5f6f8;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
-      --green: #16a34a;
-      --yellow: #f59e0b;
-      --red: #dc2626;
-      --blue: #2563eb;
+      --bg: #f5f6f8; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+      --border: #d1d5db; --green: #16a34a; --yellow: #f59e0b; --red: #dc2626;
+      --blue: #2563eb; --soft: #f9fafb;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
-    }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.06);
-    }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.06); margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    h2 { margin: 0 0 12px; font-size: 1.2rem; }
     p.lead { margin-top: 0; color: var(--muted); }
     label { display: block; font-weight: 650; margin: 18px 0 7px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font: inherit;
-      background: #fff;
-    }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font: inherit; background: #fff; }
     textarea { min-height: 110px; resize: vertical; }
-    .ampel {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .ampel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
     .ampel input { display: none; }
-    .ampel label {
-      margin: 0;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-      background: #fff;
-    }
+    .ampel label { margin: 0; border: 2px solid var(--border); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; user-select: none; background: #fff; }
     .ampel input:checked + label { color: #fff; border-color: transparent; }
     #gruen:checked + label { background: var(--green); }
     #gelb:checked + label { background: var(--yellow); }
     #rot:checked + label { background: var(--red); }
-    .hint {
-      font-size: .92rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    button, .buttonlink {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 15px;
-      font-weight: 700;
-      cursor: pointer;
-      font: inherit;
-      text-decoration: none;
-      display: inline-block;
-    }
+    .hint { font-size: .92rem; color: var(--muted); margin-top: 6px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    button { border: 0; border-radius: 12px; padding: 12px 15px; font-weight: 700; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
     .primary { background: var(--blue); color: white; }
     .secondary { background: #e5e7eb; color: #111827; }
     .danger { background: #fee2e2; color: #991b1b; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 24px;
-      font-size: .92rem;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      padding: 8px;
-      vertical-align: top;
-    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .stat { background: var(--soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat .num { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+    .muted { color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .92rem; }
+    th, td { border-bottom: 1px solid var(--border); text-align: left; padding: 8px; vertical-align: top; }
     th { color: var(--muted); font-weight: 700; }
-    .pill {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      color: #fff;
-      font-weight: 700;
-      font-size: .85rem;
-    }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; color: #fff; font-weight: 700; font-size: .85rem; white-space: nowrap; }
     .pill.Grün { background: var(--green); }
     .pill.Gelb { background: var(--yellow); }
     .pill.Rot { background: var(--red); }
-    .footer {
-      color: var(--muted);
-      font-size: .85rem;
-      margin-top: 14px;
-    }
-    @media (max-width: 600px) {
-      .ampel { grid-template-columns: 1fr; }
-      .wrap { padding: 14px; }
-    }
+    .footer { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+    .warning { border-left: 5px solid var(--yellow); background: #fffbeb; padding: 10px 12px; border-radius: 10px; margin: 12px 0; display: none; }
+    @media (max-width: 760px) { .ampel, .grid, .grid3, .stats { grid-template-columns: 1fr; } .wrap { padding: 14px; } table { font-size: .85rem; } }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
       <h1>Wöchentliche Sachgebiets-Ampel</h1>
-      <p class="lead">Kurze Rückmeldung zur aktuellen Belastung des Sachgebiets.</p>
+      <p class="lead">Kurze Rückmeldung zur aktuellen Belastung des Sachgebiets. Die Kalenderwoche wird automatisch ermittelt.</p>
+
+      <div class="warning" id="duplicateWarning">Für diese Kombination aus Name, Sachgebiet und Kalenderwoche gibt es bereits eine gespeicherte Meldung. Beim Speichern wird die alte Meldung ersetzt.</div>
 
       <form id="form">
-        <label for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" required placeholder="z. B. Max Mustermann">
-
-        <label for="sachgebiet">Sachgebiet</label>
-        <select id="sachgebiet" name="sachgebiet" required>
-          <option value="">Bitte auswählen</option>
-          <option>SG 000–177</option>
-          <option>SG 178–339</option>
-          <option>SG 340–498</option>
-          <option>SG 498–539</option>
-          <option>WBA / Sonderaufgabe</option>
-          <option>Fallabschlüsse</option>
-          <option>Sonstiges</option>
-        </select>
+        <div class="grid">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required placeholder="z. B. Max Mustermann">
+          </div>
+          <div>
+            <label for="sachgebiet">Sachgebiet</label>
+            <select id="sachgebiet" name="sachgebiet" required>
+              <option value="">Bitte auswählen</option>
+              <option>SG 000–177</option>
+              <option>SG 178–339</option>
+              <option>SG 340–498</option>
+              <option>SG 498–539</option>
+              <option>WBA</option>
+              <option>Fallabschlüsse</option>
+              <option>§ 44a</option>
+              <option>Springer / Unterstützung</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+        </div>
 
         <label>Belastung nach Ampel</label>
         <div class="ampel" role="radiogroup" aria-label="Belastung nach Ampel">
           <input type="radio" id="gruen" name="ampel" value="Grün" required>
           <label for="gruen">🟢 Grün<br><small>steuerbar</small></label>
-
           <input type="radio" id="gelb" name="ampel" value="Gelb">
           <label for="gelb">🟡 Gelb<br><small>angespannt</small></label>
-
           <input type="radio" id="rot" name="ampel" value="Rot">
           <label for="rot">🔴 Rot<br><small>kritisch</small></label>
         </div>
 
+        <div class="grid">
+          <div>
+            <label for="hauptgrund">Hauptgrund</label>
+            <select id="hauptgrund" name="hauptgrund" required>
+              <option value="">Bitte auswählen</option>
+              <option>Rückstände allgemein</option>
+              <option>WBA</option>
+              <option>Tickets / Service Center</option>
+              <option>Personalausfall / geringe Besetzung</option>
+              <option>Zahllauf / Fristendruck</option>
+              <option>Komplexe Fälle</option>
+              <option>Endgültige Bewilligungen</option>
+              <option>Datenabgleich</option>
+              <option>Neuzugänge / Umorganisation</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div>
+            <label for="unterstuetzung">Unterstützung benötigt?</label>
+            <select id="unterstuetzung" name="unterstuetzung" required>
+              <option value="">Bitte auswählen</option>
+              <option>Nein</option>
+              <option>Ja, kurzfristig</option>
+              <option>Ja, diese Woche</option>
+              <option>Ja, strukturell</option>
+              <option>Unklar / bitte Rücksprache</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div>
+            <label for="rueckstaende">Offene Rückstände</label>
+            <input id="rueckstaende" name="rueckstaende" type="number" min="0" step="1" required placeholder="z. B. 145">
+          </div>
+          <div>
+            <label for="wba">Offene WBA</label>
+            <input id="wba" name="wba" type="number" min="0" step="1" required placeholder="z. B. 18">
+          </div>
+          <div>
+            <label for="vzae">Verfügbare VZÄ diese Woche</label>
+            <input id="vzae" name="vzae" type="number" min="0" step="0.1" required placeholder="z. B. 2,7">
+          </div>
+        </div>
+
         <label for="kommentar">Kommentar / kurze Begründung</label>
-        <textarea id="kommentar" name="kommentar" required placeholder="Was ist der Hauptgrund? z. B. WBA, Tickets, Ausfälle, komplexe Fälle, Zahllauf, Rückstände ..."></textarea>
-        <div class="hint">Bitte knapp: Was belastet aktuell besonders? Wo wird Unterstützung benötigt?</div>
+        <textarea id="kommentar" name="kommentar" required placeholder="Was ist der Hauptgrund? Wo wird Unterstützung benötigt? Was muss priorisiert werden?"></textarea>
+        <div class="hint">Bei Gelb/Rot bitte konkret benennen, was den Ausschlag gibt.</div>
 
         <div class="buttons">
           <button type="submit" class="primary">Eintrag speichern</button>
@@ -173,135 +148,166 @@
           <button type="button" class="danger" id="clear">Lokale Einträge löschen</button>
         </div>
       </form>
+    </section>
 
-      <table id="table" aria-label="Gespeicherte Rückmeldungen">
-        <thead>
-          <tr>
-            <th>Datum</th>
-            <th>Name</th>
-            <th>Sachgebiet</th>
-            <th>Ampel</th>
-            <th>Kommentar</th>
-          </tr>
-        </thead>
+    <section class="card">
+      <h2>Lokales Dashboard</h2>
+      <p class="muted">Auswertung der lokal gespeicherten Einträge auf diesem Gerät.</p>
+      <div class="stats">
+        <div class="stat"><div class="muted">Meldungen</div><div class="num" id="statTotal">0</div></div>
+        <div class="stat"><div class="muted">Grün</div><div class="num" id="statGreen">0</div></div>
+        <div class="stat"><div class="muted">Gelb</div><div class="num" id="statYellow">0</div></div>
+        <div class="stat"><div class="muted">Rot</div><div class="num" id="statRed">0</div></div>
+      </div>
+
+      <h2 style="margin-top:22px;">Kritischste Meldung je Sachgebiet</h2>
+      <table id="dashboardTable">
+        <thead><tr><th>KW</th><th>Sachgebiet</th><th>Status</th><th>Hauptgrund</th><th>Unterstützung</th><th>Rückstände</th><th>WBA</th><th>VZÄ</th></tr></thead>
         <tbody></tbody>
       </table>
 
-      <p class="footer">
-        Hinweis: Diese einfache Version speichert Einträge nur lokal im Browser. Für eine echte zentrale Sammlung sollte die App später an Microsoft Forms, SharePoint/Lists oder eine kleine Datenbank angebunden werden.
-      </p>
+      <h2 style="margin-top:22px;">Gespeicherte Rückmeldungen</h2>
+      <table id="table">
+        <thead><tr><th>Datum</th><th>KW</th><th>Name</th><th>Sachgebiet</th><th>Ampel</th><th>Hauptgrund</th><th>Kommentar</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <p class="footer">Hinweis: Diese Version speichert weiterhin nur lokal im Browser. Für eine zentrale Sammlung braucht es Forms/SharePoint, Google Forms/Sheets oder eine Datenbank.</p>
     </section>
   </main>
 
   <script>
     const EMPFAENGER = "patrick.eberth@example.de"; // hier deine dienstliche Mailadresse eintragen
-    const KEY = "sachgebiet_ampel_eintraege_v1";
-
+    const KEY = "sachgebiet_ampel_eintraege_v2";
     const form = document.getElementById("form");
     const tableBody = document.querySelector("#table tbody");
+    const dashboardBody = document.querySelector("#dashboardTable tbody");
+    const duplicateWarning = document.getElementById("duplicateWarning");
 
-    function getEntries() {
-      return JSON.parse(localStorage.getItem(KEY) || "[]");
+    function getEntries() { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+    function setEntries(entries) { localStorage.setItem(KEY, JSON.stringify(entries)); }
+    function todayIso() { return new Date().toISOString().slice(0, 10); }
+
+    function getIsoWeek(date = new Date()) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1)/7);
+      return { year: d.getUTCFullYear(), week: weekNo, label: `KW ${String(weekNo).padStart(2, "0")}/${d.getUTCFullYear()}` };
     }
 
-    function setEntries(entries) {
-      localStorage.setItem(KEY, JSON.stringify(entries));
-    }
-
-    function todayIso() {
-      return new Date().toISOString().slice(0, 10);
-    }
+    function ampelValue(ampel) { return ampel === "Grün" ? 1 : ampel === "Gelb" ? 2 : ampel === "Rot" ? 3 : 0; }
+    function normalizeNumber(value) { if (typeof value === "string") value = value.replace(",", "."); const number = Number(value); return Number.isFinite(number) ? number : 0; }
 
     function getFormData() {
       const data = new FormData(form);
+      const kw = getIsoWeek();
+      const ampel = data.get("ampel");
       return {
-        datum: todayIso(),
-        name: data.get("name").trim(),
-        sachgebiet: data.get("sachgebiet"),
-        ampel: data.get("ampel"),
+        datum: todayIso(), kalenderwoche: kw.label, jahr: kw.year, kw: kw.week,
+        name: data.get("name").trim(), sachgebiet: data.get("sachgebiet"),
+        ampel, ampelwert: ampelValue(ampel),
+        hauptgrund: data.get("hauptgrund"), unterstuetzung: data.get("unterstuetzung"),
+        rueckstaende: normalizeNumber(data.get("rueckstaende")),
+        wba: normalizeNumber(data.get("wba")),
+        vzae: normalizeNumber(data.get("vzae")),
         kommentar: data.get("kommentar").trim()
       };
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-      }[ch]));
-    }
+    function uniqueKey(e) { return `${String(e.name).trim().toLowerCase()}|${e.sachgebiet}|${e.jahr}|${e.kw}`; }
+    function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[ch])); }
+    function fmtNumber(n) { return Number(n).toLocaleString("de-DE", { maximumFractionDigits: 1 }); }
 
     function render() {
-      const entries = getEntries();
-      tableBody.innerHTML = entries.map(e => `
-        <tr>
-          <td>${escapeHtml(e.datum)}</td>
-          <td>${escapeHtml(e.name)}</td>
-          <td>${escapeHtml(e.sachgebiet)}</td>
-          <td><span class="pill ${escapeHtml(e.ampel)}">${escapeHtml(e.ampel)}</span></td>
-          <td>${escapeHtml(e.kommentar)}</td>
-        </tr>
-      `).join("");
+      const entries = getEntries().sort((a,b) => (b.jahr - a.jahr) || (b.kw - a.kw) || String(b.datum).localeCompare(String(a.datum)));
+      tableBody.innerHTML = entries.map(e => `<tr><td>${escapeHtml(e.datum)}</td><td>${escapeHtml(e.kalenderwoche)}</td><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.sachgebiet)}</td><td><span class="pill ${escapeHtml(e.ampel)}">${escapeHtml(e.ampel)}</span></td><td>${escapeHtml(e.hauptgrund)}</td><td>${escapeHtml(e.kommentar)}</td></tr>`).join("");
+
+      document.getElementById("statTotal").textContent = entries.length;
+      document.getElementById("statGreen").textContent = entries.filter(e => e.ampel === "Grün").length;
+      document.getElementById("statYellow").textContent = entries.filter(e => e.ampel === "Gelb").length;
+      document.getElementById("statRed").textContent = entries.filter(e => e.ampel === "Rot").length;
+
+      const bySg = {};
+      for (const e of entries) {
+        const key = `${e.jahr}-${String(e.kw).padStart(2,"0")}|${e.sachgebiet}`;
+        if (!bySg[key] || e.ampelwert > bySg[key].ampelwert) bySg[key] = e;
+      }
+      const dashboardRows = Object.values(bySg).sort((a,b) => (b.jahr - a.jahr) || (b.kw - a.kw) || String(a.sachgebiet).localeCompare(String(b.sachgebiet)));
+      dashboardBody.innerHTML = dashboardRows.map(e => `<tr><td>${escapeHtml(e.kalenderwoche)}</td><td>${escapeHtml(e.sachgebiet)}</td><td><span class="pill ${escapeHtml(e.ampel)}">${escapeHtml(e.ampel)}</span></td><td>${escapeHtml(e.hauptgrund)}</td><td>${escapeHtml(e.unterstuetzung)}</td><td>${escapeHtml(fmtNumber(e.rueckstaende))}</td><td>${escapeHtml(fmtNumber(e.wba))}</td><td>${escapeHtml(fmtNumber(e.vzae))}</td></tr>`).join("");
     }
 
-    function csvEscape(value) {
-      return '"' + String(value ?? "").replaceAll('"', '""') + '"';
-    }
-
+    function csvEscape(value) { return '"' + String(value ?? "").replaceAll('"', '""') + '"'; }
     function makeCsv(entries) {
-      const header = ["Datum", "Name", "Sachgebiet", "Ampel", "Kommentar"];
-      const rows = entries.map(e => [e.datum, e.name, e.sachgebiet, e.ampel, e.kommentar]);
+      const header = ["Datum", "Kalenderwoche", "Jahr", "KW", "Name", "Sachgebiet", "Ampel", "Ampelwert", "Hauptgrund", "Unterstuetzung", "Rueckstaende", "WBA", "Verfuegbare_VZAE", "Kommentar"];
+      const rows = entries.map(e => [e.datum, e.kalenderwoche, e.jahr, e.kw, e.name, e.sachgebiet, e.ampel, e.ampelwert, e.hauptgrund, e.unterstuetzung, e.rueckstaende, e.wba, e.vzae, e.kommentar]);
       return [header, ...rows].map(row => row.map(csvEscape).join(";")).join("\n");
     }
+
+    function updateDuplicateWarning() {
+      try {
+        const e = getFormData();
+        if (!e.name || !e.sachgebiet) { duplicateWarning.style.display = "none"; return; }
+        const exists = getEntries().some(old => uniqueKey(old) === uniqueKey(e));
+        duplicateWarning.style.display = exists ? "block" : "none";
+      } catch { duplicateWarning.style.display = "none"; }
+    }
+
+    form.addEventListener("input", updateDuplicateWarning);
+    form.addEventListener("change", updateDuplicateWarning);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const entry = getFormData();
-      const entries = getEntries();
-      entries.push(entry);
-      setEntries(entries);
-      render();
-      form.reset();
-      alert("Eintrag wurde lokal gespeichert.");
+      let entries = getEntries();
+      const key = uniqueKey(entry);
+      const existingIndex = entries.findIndex(e => uniqueKey(e) === key);
+      if (existingIndex >= 0) { entries[existingIndex] = entry; alert("Vorhandene Meldung für diese Woche wurde ersetzt."); }
+      else { entries.push(entry); alert("Eintrag wurde lokal gespeichert."); }
+      setEntries(entries); render(); duplicateWarning.style.display = "none"; form.reset();
     });
 
     document.getElementById("mail").addEventListener("click", () => {
       if (!form.reportValidity()) return;
       const e = getFormData();
-      const subject = encodeURIComponent(`Sachgebiets-Ampel ${e.sachgebiet} ${e.datum}`);
-      const body = encodeURIComponent(
-`Wöchentliche Sachgebiets-Ampel
+      const subject = encodeURIComponent(`Sachgebiets-Ampel ${e.kalenderwoche} – ${e.sachgebiet} – ${e.ampel}`);
+      const body = encodeURIComponent(`Sachgebiets-Ampel ${e.kalenderwoche}
 
 Datum: ${e.datum}
 Name: ${e.name}
 Sachgebiet: ${e.sachgebiet}
 Ampel: ${e.ampel}
+Ampelwert: ${e.ampelwert}
+
+Hauptgrund: ${e.hauptgrund}
+Unterstützung benötigt: ${e.unterstuetzung}
+
+Kennzahlen:
+- Offene Rückstände: ${e.rueckstaende}
+- Offene WBA: ${e.wba}
+- Verfügbare VZÄ diese Woche: ${e.vzae}
 
 Kommentar:
-${e.kommentar}`
-      );
+${e.kommentar}`);
       window.location.href = `mailto:${EMPFAENGER}?subject=${subject}&body=${body}`;
     });
 
     document.getElementById("export").addEventListener("click", () => {
       const entries = getEntries();
-      if (entries.length === 0) {
-        alert("Es sind noch keine lokalen Einträge gespeichert.");
-        return;
-      }
+      if (entries.length === 0) { alert("Es sind noch keine lokalen Einträge gespeichert."); return; }
       const csv = makeCsv(entries);
       const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `sachgebiet-ampel-${todayIso()}.csv`;
-      a.click();
+      a.href = url; a.download = `sachgebiet-ampel-${todayIso()}.csv`; a.click();
       URL.revokeObjectURL(url);
     });
 
     document.getElementById("clear").addEventListener("click", () => {
       if (confirm("Alle lokal gespeicherten Einträge wirklich löschen?")) {
-        localStorage.removeItem(KEY);
-        render();
+        localStorage.removeItem(KEY); render();
       }
     });
 
