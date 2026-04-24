@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sachgebiets-Ampel</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --green: #16a34a;
+      --yellow: #f59e0b;
+      --red: #dc2626;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    p.lead { margin-top: 0; color: var(--muted); }
+    label { display: block; font-weight: 650; margin: 18px 0 7px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .ampel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .ampel input { display: none; }
+    .ampel label {
+      margin: 0;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      background: #fff;
+    }
+    .ampel input:checked + label { color: #fff; border-color: transparent; }
+    #gruen:checked + label { background: var(--green); }
+    #gelb:checked + label { background: var(--yellow); }
+    #rot:checked + label { background: var(--red); }
+    .hint {
+      font-size: .92rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    button, .buttonlink {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .primary { background: var(--blue); color: white; }
+    .secondary { background: #e5e7eb; color: #111827; }
+    .danger { background: #fee2e2; color: #991b1b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: .92rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .pill.Grün { background: var(--green); }
+    .pill.Gelb { background: var(--yellow); }
+    .pill.Rot { background: var(--red); }
+    .footer {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .ampel { grid-template-columns: 1fr; }
+      .wrap { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Wöchentliche Sachgebiets-Ampel</h1>
+      <p class="lead">Kurze Rückmeldung zur aktuellen Belastung des Sachgebiets.</p>
+
+      <form id="form">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" required placeholder="z. B. Max Mustermann">
+
+        <label for="sachgebiet">Sachgebiet</label>
+        <select id="sachgebiet" name="sachgebiet" required>
+          <option value="">Bitte auswählen</option>
+          <option>SG 000–177</option>
+          <option>SG 178–339</option>
+          <option>SG 340–498</option>
+          <option>SG 498–539</option>
+          <option>WBA / Sonderaufgabe</option>
+          <option>Fallabschlüsse</option>
+          <option>Sonstiges</option>
+        </select>
+
+        <label>Belastung nach Ampel</label>
+        <div class="ampel" role="radiogroup" aria-label="Belastung nach Ampel">
+          <input type="radio" id="gruen" name="ampel" value="Grün" required>
+          <label for="gruen">🟢 Grün<br><small>steuerbar</small></label>
+
+          <input type="radio" id="gelb" name="ampel" value="Gelb">
+          <label for="gelb">🟡 Gelb<br><small>angespannt</small></label>
+
+          <input type="radio" id="rot" name="ampel" value="Rot">
+          <label for="rot">🔴 Rot<br><small>kritisch</small></label>
+        </div>
+
+        <label for="kommentar">Kommentar / kurze Begründung</label>
+        <textarea id="kommentar" name="kommentar" required placeholder="Was ist der Hauptgrund? z. B. WBA, Tickets, Ausfälle, komplexe Fälle, Zahllauf, Rückstände ..."></textarea>
+        <div class="hint">Bitte knapp: Was belastet aktuell besonders? Wo wird Unterstützung benötigt?</div>
+
+        <div class="buttons">
+          <button type="submit" class="primary">Eintrag speichern</button>
+          <button type="button" class="secondary" id="mail">Per Mail senden</button>
+          <button type="button" class="secondary" id="export">CSV exportieren</button>
+          <button type="button" class="danger" id="clear">Lokale Einträge löschen</button>
+        </div>
+      </form>
+
+      <table id="table" aria-label="Gespeicherte Rückmeldungen">
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Name</th>
+            <th>Sachgebiet</th>
+            <th>Ampel</th>
+            <th>Kommentar</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p class="footer">
+        Hinweis: Diese einfache Version speichert Einträge nur lokal im Browser. Für eine echte zentrale Sammlung sollte die App später an Microsoft Forms, SharePoint/Lists oder eine kleine Datenbank angebunden werden.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const EMPFAENGER = "patrick.eberth@example.de"; // hier deine dienstliche Mailadresse eintragen
+    const KEY = "sachgebiet_ampel_eintraege_v1";
+
+    const form = document.getElementById("form");
+    const tableBody = document.querySelector("#table tbody");
+
+    function getEntries() {
+      return JSON.parse(localStorage.getItem(KEY) || "[]");
+    }
+
+    function setEntries(entries) {
+      localStorage.setItem(KEY, JSON.stringify(entries));
+    }
+
+    function todayIso() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function getFormData() {
+      const data = new FormData(form);
+      return {
+        datum: todayIso(),
+        name: data.get("name").trim(),
+        sachgebiet: data.get("sachgebiet"),
+        ampel: data.get("ampel"),
+        kommentar: data.get("kommentar").trim()
+      };
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[ch]));
+    }
+
+    function render() {
+      const entries = getEntries();
+      tableBody.innerHTML = entries.map(e => `
+        <tr>
+          <td>${escapeHtml(e.datum)}</td>
+          <td>${escapeHtml(e.name)}</td>
+          <td>${escapeHtml(e.sachgebiet)}</td>
+          <td><span class="pill ${escapeHtml(e.ampel)}">${escapeHtml(e.ampel)}</span></td>
+          <td>${escapeHtml(e.kommentar)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function csvEscape(value) {
+      return '"' + String(value ?? "").replaceAll('"', '""') + '"';
+    }
+
+    function makeCsv(entries) {
+      const header = ["Datum", "Name", "Sachgebiet", "Ampel", "Kommentar"];
+      const rows = entries.map(e => [e.datum, e.name, e.sachgebiet, e.ampel, e.kommentar]);
+      return [header, ...rows].map(row => row.map(csvEscape).join(";")).join("\n");
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const entry = getFormData();
+      const entries = getEntries();
+      entries.push(entry);
+      setEntries(entries);
+      render();
+      form.reset();
+      alert("Eintrag wurde lokal gespeichert.");
+    });
+
+    document.getElementById("mail").addEventListener("click", () => {
+      if (!form.reportValidity()) return;
+      const e = getFormData();
+      const subject = encodeURIComponent(`Sachgebiets-Ampel ${e.sachgebiet} ${e.datum}`);
+      const body = encodeURIComponent(
+`Wöchentliche Sachgebiets-Ampel
+
+Datum: ${e.datum}
+Name: ${e.name}
+Sachgebiet: ${e.sachgebiet}
+Ampel: ${e.ampel}
+
+Kommentar:
+${e.kommentar}`
+      );
+      window.location.href = `mailto:${EMPFAENGER}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("export").addEventListener("click", () => {
+      const entries = getEntries();
+      if (entries.length === 0) {
+        alert("Es sind noch keine lokalen Einträge gespeichert.");
+        return;
+      }
+      const csv = makeCsv(entries);
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sachgebiet-ampel-${todayIso()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      if (confirm("Alle lokal gespeicherten Einträge wirklich löschen?")) {
+        localStorage.removeItem(KEY);
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
